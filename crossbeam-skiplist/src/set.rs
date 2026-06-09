@@ -272,6 +272,31 @@ where
         }
     }
 
+    /// Returns an estimate of the number of entries in the given range.
+    ///
+    /// This is an O(log n) operation that exploits the skip list's multi-level
+    /// structure to avoid walking every node. The returned value is approximate
+    /// and may differ from the true count by a constant factor, but it is
+    /// useful when an exact count is not needed and performance matters.
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// use crossbeam_skiplist::SkipSet;
+    ///
+    /// let set: SkipSet<i32> = (0..100).collect();
+    /// let approx = set.approximate_range_count(20..80);
+    /// assert!(approx > 0);
+    /// ```
+    pub fn approximate_range_count<Q, R>(&self, range: R) -> usize
+    where
+        R: RangeBounds<Q>,
+        C: Comparator<T, Q>,
+        Q: ?Sized,
+    {
+        self.inner.approximate_range_count(range)
+    }
+
     /// Returns an iterator over a subset of entries in the set.
     ///
     /// # Example
